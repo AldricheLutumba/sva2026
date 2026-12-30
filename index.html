@@ -288,7 +288,7 @@ const zone = () => dash.params().zone || '', province = () => dash.params().prov
 const unites = () => volet() === 'menage' ? 'ménages' : 'parents';
 
 // Onglets
-const racine = document.querySelector('.sv'), liens = [...document.querySelectorAll('.sv-nav a')], ong = (a) => a.getAttribute('href').slice(1);
+const racine = document.querySelector('.sv'), liens = [...document.querySelectorAll('.sv-nav a')], ong = (a) => a.getAttribute('href').split('#').pop();
 function onglet(id) { racine.dataset.actif = id; liens.forEach((a) => ong(a) === id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); }
 liens.forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); onglet(ong(a)); dash.setLink(ong(a)); if (racine.getBoundingClientRect().top < 0) racine.scrollIntoView({block: 'start'}); }));
 onglet(liens.some((a) => ong(a) === location.hash.slice(1)) ? location.hash.slice(1) : 'bord');
